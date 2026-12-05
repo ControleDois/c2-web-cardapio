@@ -19,6 +19,8 @@ export interface Shop {
   color_default: string | null
   banner_url: string | null
   accepting_orders: boolean
+  // false: o cliente entra só com o telefone, sem o código do WhatsApp
+  require_phone_code?: boolean
   is_open_now: boolean
   delivery_fee: number
   minimum_order_value: number
@@ -188,6 +190,10 @@ export const requestCode = (slug: string, phone: string) =>
 
 export const verifyCode = (slug: string, phone: string, code: string, name?: string) =>
   apiPost<CustomerSession>(`${base(slug)}/customer/verify-code`, { phone, code, name })
+
+// Entrada só com o telefone (loja com o código do WhatsApp desligado).
+export const phoneLogin = (slug: string, phone: string, name?: string) =>
+  apiPost<CustomerSession>(`${base(slug)}/customer/phone-login`, { phone, name })
 
 export const restoreSession = (slug: string, sessionToken: string) =>
   apiPost<{ people: Customer }>(`${base(slug)}/customer/session`, { session_token: sessionToken })
