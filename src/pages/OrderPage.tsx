@@ -122,6 +122,18 @@ export function OrderPage({ orderId, navigate }: OrderPageProps) {
               )}
             </section>
 
+            {order.delivery_code && (
+              <section className="rounded-2xl bg-[var(--surface)] p-5 text-center ring-2 ring-[var(--brand)]">
+                <p className="text-[13px] font-bold text-[var(--ink-soft)]">Código de entrega</p>
+                <p className="mt-1 font-mono text-[40px] leading-none font-extrabold tracking-[0.3em] text-[var(--ink)]">
+                  {order.delivery_code}
+                </p>
+                <p className="mt-2 text-[13px] text-[var(--ink-soft)]">
+                  Fale este código para o entregador quando receber o pedido. São os 4 últimos números do seu celular.
+                </p>
+              </section>
+            )}
+
             <section className="rounded-2xl bg-[var(--surface)] p-5 ring-1 ring-[var(--border)]">
               <h3 className="mb-3 text-[15px] font-extrabold">Itens</h3>
               <ul className="flex flex-col gap-3">

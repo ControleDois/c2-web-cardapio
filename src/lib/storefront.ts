@@ -162,6 +162,8 @@ export interface OrderDetail {
   food_table_number: number | null
   created_at: string
   estimated_delivery_minutes: number | null
+  // código que o cliente fala para o entregador (4 últimos dígitos do celular)
+  delivery_code?: string | null
   delivery_address: {
     address: string
     number: string | null
