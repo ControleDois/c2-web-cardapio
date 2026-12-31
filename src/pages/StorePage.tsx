@@ -11,6 +11,7 @@ import { useStore } from '../store/StoreContext'
 
 const FIRST_CATEGORIES = ['ofertas', 'novidades']
 
+// A ordem montada pela loja no painel vale primeiro. Sem ela, ofertas e novidades vão na frente e o resto por nome.
 function orderCategories(categories: MenuCategory[]): MenuCategory[] {
   const weight = (category: MenuCategory) => {
     const name = normalizeName(category.name)
@@ -19,9 +20,10 @@ function orderCategories(categories: MenuCategory[]): MenuCategory[] {
     if (category.id === 'uncategorized') return 1000
     return 100
   }
+  const place = (category: MenuCategory) => category.position ?? Number.MAX_SAFE_INTEGER
   return [...categories]
     .filter((category) => category.products.length > 0)
-    .sort((a, b) => weight(a) - weight(b) || a.name.localeCompare(b.name, 'pt-BR'))
+    .sort((a, b) => place(a) - place(b) || weight(a) - weight(b) || a.name.localeCompare(b.name, 'pt-BR'))
 }
 
 interface StorePageProps {

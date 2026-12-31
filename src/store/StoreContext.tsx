@@ -11,6 +11,7 @@ import {
   type Menu,
   type Shop,
 } from '../lib/storefront'
+import { catalogTheme } from '../lib/theme'
 
 type LoadStatus = 'loading' | 'ready' | 'notfound' | 'error'
 
@@ -82,9 +83,10 @@ export function StoreProvider({ slug, children }: { slug: string; children: Reac
 
   useEffect(() => {
     if (!shop?.color_default) return
-    document.documentElement.style.setProperty('--brand', shop.color_default)
+    const vars = catalogTheme(shop.color_default, shop.color_background ?? null)
+    for (const [name, value] of Object.entries(vars)) document.documentElement.style.setProperty(name, value)
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', shop.color_default)
-  }, [shop?.color_default])
+  }, [shop?.color_default, shop?.color_background])
 
   useEffect(() => {
     if (shop?.name) document.title = shop.name

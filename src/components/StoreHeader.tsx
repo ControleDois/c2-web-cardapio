@@ -45,7 +45,7 @@ export function StoreHeader({ shop, onOrders }: StoreHeaderProps) {
         <button
           type="button"
           onClick={onOrders}
-          className="absolute top-3 right-3 flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-2 text-[12.5px] font-bold text-[var(--ink)] shadow"
+          className="absolute top-3 right-3 flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3.5 py-2 text-[12.5px] font-bold text-[var(--ink)] shadow"
         >
           <ReceiptIcon className="h-4 w-4" />
           Meus pedidos

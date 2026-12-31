@@ -99,7 +99,7 @@ export function OrderPage({ orderId, navigate }: OrderPageProps) {
                     return (
                       <li key={label} className="flex items-center gap-3">
                         <span
-                          className="flex h-6 w-6 flex-none items-center justify-center rounded-full text-white"
+                          className="flex h-6 w-6 flex-none items-center justify-center rounded-full text-[var(--on-brand)]"
                           style={{ background: done ? 'var(--brand)' : 'rgba(31,35,40,0.14)' }}
                         >
                           {done && <CheckIcon className="h-3.5 w-3.5" />}
