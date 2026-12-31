@@ -24,7 +24,7 @@ function Message({
         <button
           type="button"
           onClick={action.run}
-          className="mt-2 h-12 rounded-full bg-[var(--brand)] px-8 text-[14.5px] font-bold text-white"
+          className="mt-2 h-12 rounded-full bg-[var(--brand)] px-8 text-[14.5px] font-bold text-[var(--on-brand)]"
         >
           {action.label}
         </button>

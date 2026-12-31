@@ -47,7 +47,7 @@ function Choice({
       onClick={onClick}
       disabled={disabled}
       className={`flex w-full items-center gap-3 rounded-xl border-2 px-4 py-3 text-left transition disabled:opacity-50 ${
-        active ? 'border-[var(--brand)] bg-[color-mix(in_srgb,var(--brand)_6%,white)]' : 'border-[var(--border)]'
+        active ? 'border-[var(--brand)] bg-[color-mix(in_srgb,var(--brand)_6%,var(--surface))]' : 'border-[var(--border)]'
       }`}
     >
       <span
@@ -144,7 +144,7 @@ export function CheckoutPage({ navigate }: CheckoutPageProps) {
         <button
           type="button"
           onClick={() => navigate(`/${slug}`)}
-          className="h-12 rounded-full bg-[var(--brand)] px-8 text-[14.5px] font-bold text-white"
+          className="h-12 rounded-full bg-[var(--brand)] px-8 text-[14.5px] font-bold text-[var(--on-brand)]"
         >
           Voltar ao cardápio
         </button>
@@ -403,7 +403,7 @@ export function CheckoutPage({ navigate }: CheckoutPageProps) {
           type="button"
           onClick={handleSubmit}
           disabled={!canSubmit}
-          className="h-14 rounded-full bg-[var(--brand)] text-[15px] font-bold text-white disabled:opacity-50"
+          className="h-14 rounded-full bg-[var(--brand)] text-[15px] font-bold text-[var(--on-brand)] disabled:opacity-50"
         >
           {submitting ? 'Enviando pedido…' : `Fazer pedido · ${formatCurrency(total)}`}
         </button>

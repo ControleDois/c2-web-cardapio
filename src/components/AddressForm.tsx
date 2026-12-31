@@ -192,7 +192,7 @@ export function AddressForm({ neighborhoods, onSaved, onCancel }: AddressFormPro
           type="button"
           onClick={handleSave}
           disabled={busy}
-          className="h-11 flex-1 rounded-full bg-[var(--brand)] text-[14px] font-bold text-white disabled:opacity-50"
+          className="h-11 flex-1 rounded-full bg-[var(--brand)] text-[14px] font-bold text-[var(--on-brand)] disabled:opacity-50"
         >
           {busy ? 'Salvando…' : 'Salvar endereço'}
         </button>

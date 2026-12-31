@@ -155,7 +155,7 @@ function ProductSheetBody({ product, canOrder, onClose, onAdd }: ProductSheetPro
             type="button"
             onClick={handleAdd}
             disabled={!canOrder || !!missingGroup}
-            className="flex h-12 flex-1 items-center justify-between rounded-full bg-[var(--brand)] px-5 text-[14px] font-bold text-white disabled:opacity-50"
+            className="flex h-12 flex-1 items-center justify-between rounded-full bg-[var(--brand)] px-5 text-[14px] font-bold text-[var(--on-brand)] disabled:opacity-50"
           >
             <span>{missingGroup ? `Escolha: ${missingGroup.name}` : 'Adicionar'}</span>
             <span>{formatCurrency(total)}</span>
@@ -175,7 +175,7 @@ function ProductSheetBody({ product, canOrder, onClose, onAdd }: ProductSheetPro
           type="button"
           onClick={onClose}
           aria-label="Fechar"
-          className="absolute top-3 left-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[var(--ink)] shadow"
+          className="absolute top-3 left-3 flex h-9 w-9 items-center justify-center rounded-full bg-[var(--surface)] text-[var(--ink)] shadow"
         >
           ✕
         </button>
@@ -253,7 +253,7 @@ function ProductSheetBody({ product, canOrder, onClose, onAdd }: ProductSheetPro
                           aria-pressed={chosen > 0}
                           className={`flex h-6 w-6 flex-none items-center justify-center rounded-full border-2 ${
                             chosen > 0
-                              ? 'border-[var(--brand)] bg-[var(--brand)] text-white'
+                              ? 'border-[var(--brand)] bg-[var(--brand)] text-[var(--on-brand)]'
                               : 'border-[var(--border)] text-transparent'
                           }`}
                         >

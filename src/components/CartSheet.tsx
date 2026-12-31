@@ -19,7 +19,7 @@ export function CartBar({ onOpen }: { onOpen: () => void }) {
       <button
         type="button"
         onClick={onOpen}
-        className="pointer-events-auto mx-auto flex h-14 w-full max-w-[560px] items-center justify-between rounded-full bg-[var(--brand)] px-5 text-white shadow-xl"
+        className="pointer-events-auto mx-auto flex h-14 w-full max-w-[560px] items-center justify-between rounded-full bg-[var(--brand)] px-5 text-[var(--on-brand)] shadow-xl"
       >
         <span className="flex items-center gap-2.5 text-[14px] font-bold">
           <span className="relative">
@@ -64,7 +64,7 @@ export function CartSheet({ open, onClose, onCheckout }: CartSheetProps) {
               type="button"
               onClick={onCheckout}
               disabled={belowMinimum || closed}
-              className="h-12 rounded-full bg-[var(--brand)] text-[14.5px] font-bold text-white disabled:opacity-50"
+              className="h-12 rounded-full bg-[var(--brand)] text-[14.5px] font-bold text-[var(--on-brand)] disabled:opacity-50"
             >
               Continuar
             </button>

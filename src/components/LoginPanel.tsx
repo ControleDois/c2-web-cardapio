@@ -84,7 +84,7 @@ export function LoginPanel() {
           type="button"
           onClick={enterWithPhone}
           disabled={busy || digits.length < 10}
-          className="mt-4 h-12 w-full rounded-full bg-[var(--brand)] text-[14.5px] font-bold text-white disabled:opacity-50"
+          className="mt-4 h-12 w-full rounded-full bg-[var(--brand)] text-[14.5px] font-bold text-[var(--on-brand)] disabled:opacity-50"
         >
           {busy ? 'Aguarde…' : 'Entrar'}
         </button>
@@ -156,7 +156,7 @@ export function LoginPanel() {
         type="button"
         onClick={codeSent ? confirmCode : sendCode}
         disabled={busy || (codeSent && code.length < 6)}
-        className="mt-4 h-12 w-full rounded-full bg-[var(--brand)] text-[14.5px] font-bold text-white disabled:opacity-50"
+        className="mt-4 h-12 w-full rounded-full bg-[var(--brand)] text-[14.5px] font-bold text-[var(--on-brand)] disabled:opacity-50"
       >
         {busy ? 'Aguarde…' : codeSent ? 'Entrar' : 'Receber código no WhatsApp'}
       </button>

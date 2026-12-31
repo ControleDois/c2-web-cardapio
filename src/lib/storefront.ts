@@ -17,6 +17,8 @@ export interface Shop {
   link_url: string
   name: string
   color_default: string | null
+  // Vazio = fundo claro padrão
+  color_background?: string | null
   banner_url: string | null
   accepting_orders: boolean
   // false: o cliente entra só com o telefone, sem o código do WhatsApp
@@ -58,6 +60,8 @@ export interface MenuProduct {
 export interface MenuCategory {
   id: string
   name: string
+  // Ordem definida no painel; vazio = a loja não ordenou
+  position?: number | null
   products: MenuProduct[]
 }
 
